@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maycon Fut - Oficial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --bg-dark: #0a0a0a;
+            --surface: #1a1a1a;
+            --text: #ffffff;
+            --accent: #ff4757;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        #app-container {
+            width: 100%;
+            max-width: 500px;
+            min-height: 100vh;
+            background: rgba(20, 20, 20, 0.95);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        header {
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 900; color: var(--primary); letter-spacing: -1px; }
+
+        .content { flex: 1; padding: 20px; padding-bottom: 100px; }
+
+        .card {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .btn-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-yt { background: #ff0000; color: white; border: none; }
+        .btn-ge { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-table { background: var(--primary); color: #000; border: none; }
+
+        .btn-main:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background: #000;
+            display: flex;
+            padding: 12px 0;
+            border-top: 1px solid #333;
+            z-index: 1000;
+        }
+
+        .nav-link {
+            flex: 1;
+            text-align: center;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+
+        .nav-link.active { color: var(--primary); }
+        .nav-link i { display: block; font-size: 1.3rem; margin-bottom: 3px; }
+
+        .live-label {
+            color: var(--accent);
+            font-size: 0.7rem;
+            font-weight: bold;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse { 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <header>
+        <div class="logo">MAYCON <span style="color: white;">FUT</span></div>
+    </header>
+
+    <div class="content">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="live-label">● AO VIVO</span>
+                <span style="font-size:0.8rem; color:#888;">Transmissão</span>
+            </div>
+            <h3 style="margin: 15px 0;">Acompanhe o Jogo Agora</h3>
+            <a href="https://www.youtube.com/live/tyH1-lPTX-E?si=eDcUv-7Bja4RqNxi" class="btn-main btn-yt" target="_blank">
+                <i class="fab fa-youtube"></i> Abrir Live no YouTube
+            </a>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0;">Brasileirão Série A</h3>
+            <p style="color:#aaa; font-size: 0.9rem;">Veja a classificação em tempo real, rodadas e estatísticas dos times.</p>
+            <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" class="btn-main btn-table" target="_blank">
+                <i class="fas fa-list-ol"></i> Ver Tabela Série A
+            </a>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0;">Portal de Notícias</h3>
+            <a href="https://ge.globo.com/futebol/" class="btn-main btn-ge" target="_blank">
+                <i class="fas fa-newspaper"></i> Abrir GE Globo
+            </a>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#" class="nav-link active">
+            <i class="fas fa-home"></i>Início
+        </a>
+        <a href="https://ge.globo.com/futebol/" class="nav-link" target="_blank">
+            <i class="fas fa-newspaper"></i>Notícias
+        </a>
+        <a href="https://www.youtube.com/live/tyH1-lPTX-E?si=eDcUv-7Bja4RqNxi" class="nav-link" target="_blank">
+            <i class="fab fa-youtube"></i>Live
+        </a>
+        <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" class="nav-link" target="_blank">
+            <i class="fas fa-chart-line"></i>Tabela
+        </a>
+    </nav>
+</div>
+
+</body>
+</html>
